@@ -1,5 +1,15 @@
 export const BlogCardData = [
   {
+    title: 'SEO vs AEO in 2026',
+    slug: 'seo-vs-aeo-2026',
+    description:
+      'SEO vs AEO through a real Next.js portfolio audit: canonical URLs, sitemaps, JSON-LD, AI search crawlers, and what I expect in 2027.',
+    image: '/blogimage/google-ai-mode-search.webp',
+    tags: ['SEO', 'AEO', 'Next.js', 'Web Development'],
+    date: '2026-12-18',
+    formattedDate: 'December 18, 2026',
+  },
+  {
     title: "Getting Started with Neovim and LazyVim",
     slug: 'lazyvim',
     description:
