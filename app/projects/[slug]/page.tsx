@@ -133,6 +133,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       : `${siteUrl}/og-image.webp`,
     author: {
       '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
       name: 'Sahil Singh',
       url: siteUrl,
     },

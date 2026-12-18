@@ -31,11 +31,14 @@ const jsonLdSchema = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: 'Sahil Singh',
+      alternateName: ['SahilCodex', 'Sahil Codex'],
       jobTitle: 'Frontend Developer & Design Engineer',
       url: siteUrl,
       sameAs: [
         'https://github.com/sahilcodexx',
         'https://twitter.com/sahilcodex',
+        'https://x.com/sahilcodex',
+        'https://www.linkedin.com/in/sahil-singh-tech/',
       ],
       knowsAbout: [
         'React',
@@ -160,10 +163,9 @@ export default function RootLayout({
             `,
           }}
         />
-        <Script
+        <script
           id="json-ld"
           type="application/ld+json"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdSchema) }}
         />
         <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">

@@ -127,11 +127,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     dateModified: meta.dateModified,
     author: {
       '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
       name: 'Sahil Singh',
       url: siteUrl,
     },
     publisher: {
       '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
       name: 'Sahil Singh',
       url: siteUrl,
     },

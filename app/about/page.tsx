@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import Container from '@/components/layouts/Container';
 import SectionHeading from '@/components/common/SectionHeading';
 
@@ -71,10 +70,9 @@ const aboutJsonLd = {
 export default function AboutPage() {
   return (
     <Container className="py-16">
-      <Script
+      <script
         id="about-json-ld"
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutJsonLd) }}
       />
 
