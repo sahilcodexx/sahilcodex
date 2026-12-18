@@ -3,7 +3,7 @@ import Script from 'next/script';
 import Container from '@/components/layouts/Container';
 import SectionHeading from '@/components/common/SectionHeading';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl, serializeJsonLd } from '@/lib/seo';
 
 // seo.md §2 + §12: /about must define the person + brand for both classic search and AI engines.
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export default function AboutPage() {
         id="about-json-ld"
         type="application/ld+json"
         strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutJsonLd) }}
       />
 
       <div className="mx-auto max-w-3xl space-y-10">

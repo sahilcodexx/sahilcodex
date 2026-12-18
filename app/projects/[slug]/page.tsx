@@ -1,3 +1,4 @@
+import { PageStructuredData } from '@/components/common/PageStructuredData';
 import type { Metadata } from 'next';
 import { getMarkdownContent, getMarkdownSlugs } from '@/lib/markdown';
 import Link from 'next/link';
@@ -37,7 +38,7 @@ interface ProjectMeta extends CaseStudy {
   operatingSystem?: string;
 }
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl, serializeJsonLd } from '@/lib/seo';
 
 // 1. Generate Metadata dynamically for SEO on the server
 export async function generateMetadata({
@@ -122,11 +123,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const projectJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'CreativeWork',
     name: projectMeta.title,
     description: projectMeta.description,
-    applicationCategory: projectMeta.applicationCategory || 'DeveloperApplication',
-    operatingSystem: projectMeta.operatingSystem || 'Web',
     image: projectMeta.image
       ? projectMeta.image.startsWith('http')
         ? projectMeta.image
@@ -142,9 +141,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="w-full border-none">
+      <PageStructuredData path={`/projects/${slug}`} name={projectMeta.title || slug} parent={{ path: '/projects', name: 'Projects' }} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd) }}
       />
       {/* <div className="border-border mx-auto h-12 border-x md:max-w-3xl" /> */}
       <RepeatSeparator cn="h-8 opacity-50" />

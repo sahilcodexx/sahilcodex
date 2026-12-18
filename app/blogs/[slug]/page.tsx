@@ -1,3 +1,4 @@
+import { PageStructuredData } from '@/components/common/PageStructuredData';
 import type { Metadata } from 'next';
 import { getMarkdownContent, getMarkdownSlugs } from '@/lib/markdown';
 import Link from 'next/link';
@@ -16,7 +17,7 @@ import { ProjectHeaderActions } from '@/components/projects/ProjectHeaderActions
 import RepeatSeparator from '@/components/ui/repeat-separator';
 import { ZoomableImage } from '@/components/projects/ZoomableImage';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl, serializeJsonLd } from '@/lib/seo';
 
 // 1. Generate metadata for search engine optimization dynamically
 export async function generateMetadata({
@@ -131,7 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         : `${siteUrl}${meta.image.startsWith('/') ? '' : '/'}${meta.image}`
       : `${siteUrl}/og-image.webp`,
     datePublished: meta.date,
-    dateModified: meta.date,
+    dateModified: meta.dateModified,
     author: {
       '@type': 'Person',
       name: 'Sahil Singh',
@@ -150,9 +151,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="w-full border-none">
+      <PageStructuredData path={`/blogs/${slug}`} name={meta.title || slug} parent={{ path: '/blogs', name: 'Blogs' }} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogJsonLd) }}
       />
       <RepeatSeparator cn="h-8 opacity-50" />
       <div data-doc-cols-ready="">

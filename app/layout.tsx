@@ -22,7 +22,7 @@ const pixelifySans = Pixelify_Sans({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl, serializeJsonLd } from '@/lib/seo';
 
 const jsonLdSchema = {
   '@context': 'https://schema.org',
@@ -164,7 +164,7 @@ export default function RootLayout({
           id="json-ld"
           type="application/ld+json"
           strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdSchema) }}
         />
         <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
           <PageTracker />
