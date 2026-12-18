@@ -1,3 +1,98 @@
+# SEO and AI search maintenance record
+
+## Current status — read this first
+
+Repository: `/home/sahilcodex/Documents/portfolio/sahilcodex`. Public origin: `https://sahilcodex.vercel.app`.
+
+The original audit below is historical. Its open introduction, navigation, and TypeScript findings were resolved in the approved follow-up. All four TypeScript errors are fixed. LazyVim's opening paragraph renders verbatim; About and Work are linked by the existing navigation. Markdown sources, visual design, animation, and interaction logic must remain preserved. Restore original author text only when authorized; do not write new marketing copy.
+
+Already pushed to main:
+- `93d0358`: sitemap, structured data, responsive image sizes, initial audit and validator.
+- `8a5a2a6`: canonical and social metadata.
+- `7c8ba55`: article introduction restoration, About/Work navigation, four TypeScript fixes.
+
+The AI search, article, and presentation changes below are included in the pending commit batch requested by the owner. Check Git and Vercel deployment status before reporting which changes are live.
+
+## SEO vs AEO article — December 18, 2026
+
+The owner explicitly authorized drafting a new detailed article after reviewing the earlier SEO-vs-AEO topic, and then requested sourced Google images, a smaller title, and reuse of the existing Markdown table UI. This authorization applies to the new article; preserve the old articles' text and Markdown sources.
+
+Local article: `/blogs/seo-vs-aeo-2026`, titled **SEO vs AEO in 2026**. About 2,600 words including code examples. It follows the four existing articles' personal opening / practical sections / code / pitfalls / resources approach. It describes only audit work actually performed, distinguishes crawler access from indexing and citations, and labels the 2027 outlook as prediction. No traffic or AI-citation gains are claimed. The owner reviewed the presentation and explicitly requested all pending work be committed and pushed. Vercel deployment status must be checked separately after the push.
+
+Files added:
+- `src/data/blog/seo-vs-aeo-2026.md`: new article, with existing frontmatter conventions, source citations, internal links, and a real creation date of 2026-12-18.
+- `public/blogimage/google-ai-mode-search.webp`: cover, 1200×675, downloaded unchanged from Google's original product image.
+- `public/blogimage/google-ai-mode-chrome.webp`: inline product example, 1200×676, downloaded unchanged from Google's original product image.
+
+Files updated for the article:
+- `src/config/blog/BlogCardData.tsx`: matching entry for the existing command palette and article navigation. The homepage and listing already read Markdown automatically.
+- `app/blogs/[slug]/page.tsx`: optional `compactTitle` frontmatter flag. The new article opts into 24px mobile / 28px desktop title text and full title width. Other articles retain their existing title styling.
+- `src/components/blog/BlogComponent.tsx`: directly reuses the existing `ProjectComponents.table`, `thead`, `th`, and `td` handlers, including the horizontal-scroll wrapper, borders, and spacing. No separate table design or extra dependency. Existing code, list, image, and heading renderers remain in use. This intentionally improves table presentation in older blogs without editing their content.
+- `scripts/check-seo.py`: compares sitemap URLs with the public source routes and Markdown posts instead of requiring exactly 33 URLs. The current expected total is 34. It still rejects duplicates and checks metadata and identity records on every sitemap page.
+
+Image provenance (educational/editorial product examples; Google attribution and original announcement links appear in the article):
+- Cover source page: https://blog.google/products-and-platforms/products/search/ai-mode-development/ (June 2025).
+- Cover asset: https://storage.googleapis.com/gweb-uniblog-publish-prod/images/MeetAIMode_Inline.width-1200.format-webp.webp
+- Inline source page: https://blog.google/products-and-platforms/products/search/ai-mode-chrome/ (April 2026).
+- Inline asset: https://storage.googleapis.com/gweb-uniblog-publish-prod/images/AI_Mode_in_Chrome_-_Blog_header.width-1200.format-webp.webp
+- Usage guidance consulted: https://about.google/brand-resource-center/guidance/ and https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/ . These are Google product images, not public-domain stock assets; retain attribution and accurate context. They do not show results about this portfolio or imply Google's endorsement.
+- Initial original explanatory illustrations and their generator were removed at the owner's request; do not restore them.
+
+Executed verification on the final article/table implementation:
+- `pnpm build`, `pnpm lint`, and `pnpm exec tsc --noEmit --incremental false`: PASS.
+- Production server on port 3122 and `SEO_TEST_BASE_URL=http://localhost:3122 python scripts/check-seo.py`: PASS, all 34 URLs.
+- Targeted HTML checks: PASS for one H1, exact opening paragraph, publication date, author identity, cover-image metadata, both image HTTP responses, and inbound links from homepage and blogs listing.
+- Browser checks: PASS for both existing table-handler mappings and scroll wrappers, both sourced images loading in view, image zoom and Escape close, mobile layout, new title sizes (24px mobile / 28px desktop), and unchanged 30px title size on LazyVim.
+- SHA-256 comparison: all 14 pre-existing Markdown files unchanged.
+- `git diff --check`: PASS.
+
+The new article uses existing canonical, Open Graph/Twitter, BlogPosting, WebPage, and breadcrumb implementations; no duplicate SEO layer was added. Search Console, actual indexing, crawler logs, AI citation results, and field performance remain manual checks after deployment. A raw desktop scrollWidth difference was also reproduced on the existing LazyVim article; global HTML/body overflow clipping already exists and was not changed for this article.
+
+## AI search implementation and checks
+
+Changes:
+- `app/layout.tsx`: added existing SahilCodex aliases, X, and LinkedIn URLs to the site-wide Person graph. These facts already existed on About and visible profile links; no identity claims were invented.
+- `app/blogs/[slug]/page.tsx` and `app/projects/[slug]/page.tsx`: connected authors and the article publisher to the existing `/#person` identifier.
+- `app/layout.tsx` and `app/about/page.tsx`: replaced the JSON-LD use of Next Script with native script elements. An initial stronger HTML check found that the former only exposed this data through the Next.js script-loading payload. Native application/ld+json elements now exist in server HTML, as recommended by the installed Next.js JSON-LD guide. The theme initialization script stays unchanged.
+- `scripts/check-seo.py`: now requires Person and WebSite records on all 33 pages, the existing aliases and profile URLs, and shared IDs on author/publisher records. The earlier script only parsed whatever JSON-LD it found; it did not require the root graph to be present.
+- `AGENTS.md`: added a pointer to this maintenance record and the author's preservation constraints.
+
+Executed on the final implementation:
+- `pnpm build`: PASS.
+- `pnpm lint`: PASS.
+- `pnpm exec tsc --noEmit --incremental false`: PASS.
+- `pnpm exec next start -p 3104` then `SEO_TEST_BASE_URL=http://localhost:3104 python scripts/check-seo.py`: PASS for all 33 pages, the identity graph, robots, sitemap, metadata, redirects, and 404s.
+- `git diff -- src/data`: empty; no article or project Markdown modifications.
+- `git diff --check`: PASS.
+
+Live deployment sampling before these latest changes: `/`, `/about`, `/robots.txt`, and `/sitemap.xml` returned 200 for browser, Googlebot, and OAI-SearchBot user-agent headers (12 requests). No X-Robots-Tag or Vercel challenge header was observed. The wildcard robots policy allows crawling. These are requests from our environment with those headers, not verified crawler IPs; they do not establish actual crawling, indexing, AI citations, or every firewall rule. No robots policy or training preference was changed.
+
+## Maintenance rules for future agents
+
+1. Read this file and `AGENTS.md`, inspect the current Git diff, and read relevant installed `node_modules/next/dist/docs` before editing. Do not duplicate existing metadata, robots, sitemap, or identity graphs.
+2. Preserve all visible copy, Markdown sources, style classes, layouts, animations, and interactions. Metadata must use facts already present. Ask before proposed content/UI changes unless already authorized.
+3. Keep the canonical origin consistent through `src/lib/seo.ts`. Keep sitemap routes aligned with public pages. Use genuine explicit revision dates or omit lastmod; never use build time or project timeline as a modification date.
+4. Keep Person identifiers consistent at `${siteUrl}/#person`. Use safe JSON-LD serialization and native script elements for structured data in initial HTML. Verify graph presence, not just JSON parsing.
+5. Run build, lint, standalone TypeScript, and the SEO validator against a newly started final production build. Record commands, actual results, limitations, and deployment status here for every SEO/AEO change.
+6. Do not add bot-specific allow rules when the wildcard already permits access. Search crawler access and model-training permission are separate decisions. Do not add hidden AI instructions, unsupported identity claims, or files presented as guaranteed ranking mechanisms.
+
+## Manual next steps and measurement
+
+- After deployment, rerun the validator against production: `SEO_TEST_BASE_URL=https://sahilcodex.vercel.app python scripts/check-seo.py`. Verify Vercel deployment status after pushing this change set.
+- Search Console: verify ownership, submit sitemap.xml, inspect representative URLs, and review Google's selected canonical/indexing status. These account-level checks have not been performed.
+- Profile/repository owners: link GitHub, LinkedIn, project READMEs, and real demo websites back to the portfolio or appropriate case study. Existing outward links were inspected; external profiles/READMEs were not edited and reciprocal links were not verified.
+- Future author-written project additions can explain personal contribution, real decisions, limitations, source links, and reproducible results. No new portfolio copy was generated or added.
+- Review mobile Core Web Vitals with real measurements before further performance changes. No real-user performance measurements were collected.
+- For AI answer monitoring, record the date, service/model, whether web search was enabled, exact query, cited URLs, factual errors, and referrals where available. Start with “Who is SahilCodex?”, “What projects has SahilCodex built?”, and “What technologies does Sahil Singh use?”. No assistant citation/ranking baseline has been collected. Individual answers vary and are not a reliable ranking score.
+- Actual crawler IP/firewall checks require hosting logs or authenticated settings; user-agent sampling alone is insufficient. No verified crawler logs or Vercel security settings were accessed.
+
+Sources consulted:
+- [OpenAI crawlers](https://developers.openai.com/api/docs/bots): OAI-SearchBot is for search; GPTBot training controls are separate. Access does not guarantee inclusion.
+- [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): useful original information and accessible technical structure support AI search. No ranking or citation guarantees are made.
+- Installed Next.js guide: `node_modules/next/dist/docs/01-app/02-guides/json-ld.md`.
+
+## Historical initial audit
+
 What this repo does: This is a Next.js 16.3.2 App Router portfolio with server-rendered pages, client-side interactive components, ten Markdown projects, four Markdown articles, and nine component documentation pages. Appwrite stores contact messages; a server API supplies Spotify data. The assumed load is a public personal portfolio with occasional contact submissions, not a large publishing platform.
 
 The inspection covered the route tree, metadata exports, root layout, Markdown loading and frontmatter, listing/detail rendering, navigation, image components, public asset inventory, API/integration flows, package/build/deployment configuration, and repository documentation. No test suite existed. Visible copy, Markdown files, styles, layouts, animations, and interaction logic were preserved.
