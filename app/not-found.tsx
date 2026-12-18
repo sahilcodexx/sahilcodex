@@ -1,3 +1,4 @@
+import { LiftedButton } from '@/components/ui/lifted-button';
 import Link from 'next/link';
 import { CursorDrivenParticleTypography } from '@/components/ui/cursor-driven-particle-typography';
 
@@ -27,12 +28,11 @@ export default function NotFound() {
         <p className="text-muted-foreground max-w-md text-sm">
           This page doesn&apos;t exist or has been moved.
         </p>
-        <Link
-          href="/"
-          className="bg-primary text-primary-foreground mt-3 rounded-full px-6 py-2 text-sm font-medium transition-opacity hover:opacity-90"
-        >
+        <LiftedButton asChild className="mt-3">
+          <Link href="/">
           Go home
-        </Link>
+          </Link>
+        </LiftedButton>
       </div>
     </div>
   );

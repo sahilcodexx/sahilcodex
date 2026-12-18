@@ -1,3 +1,4 @@
+import { LiftedButton } from '@/components/ui/lifted-button';
 import { PageStructuredData } from '@/components/common/PageStructuredData';
 import type { Metadata } from 'next';
 import { getMarkdownContent, getMarkdownSlugs } from '@/lib/markdown';
@@ -216,36 +217,33 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {/* Links and Action Buttons */}
               <div className="not-prose mb-8 flex flex-wrap gap-3">
                 {projectMeta.live && (
-                  <a
+                  <LiftedButton asChild><a
                     href={projectMeta.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inset-shadow bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs disabled:pointer-events-none disabled:opacity-50"
                   >
                     <Website className="size-4" />
                     {projectMeta.liveLabel || 'Live demo'}
-                  </a>
+                  </a></LiftedButton>
                 )}
                 {projectMeta.github && (
-                  <a
+                  <LiftedButton asChild><a
                     href={projectMeta.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inset-shadow bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs disabled:pointer-events-none disabled:opacity-50"
                   >
                     <Github className="size-4" />
                     Source code
-                  </a>
+                  </a></LiftedButton>
                 )}
                 {projectMeta.betaUrl && (
-                  <a
+                  <LiftedButton asChild><a
                     href={projectMeta.betaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-md border border-green-200 bg-green-50 px-4 py-2 text-sm font-medium text-green-800 transition-colors hover:bg-green-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-600 dark:border-green-800/50 dark:bg-green-950/50 dark:text-green-300 dark:hover:bg-green-900/50"
                   >
                     Beta version
-                  </a>
+                  </a></LiftedButton>
                 )}
               </div>
 

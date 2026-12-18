@@ -9,7 +9,7 @@ import CustomKeyboard from '@/components/ui/custom-keyboard';
 import LoaderAnimation from '@/components/ui/loader-animation';
 import AiImageCard from '@/components/ui/ai-image-card';
 import SearchBar from '@/components/ui/search-bar';
-import { Button } from '@/components/ui/button';
+import { LiftedButton as Button } from '@/components/ui/lifted-button';
 import { MoveRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -92,11 +92,11 @@ export default function ComponentsSection() {
 
       {/* Button separator matching Projects section 1:1 */}
       <div className="before:bg-border after:bg-border relative m-auto mt-1 flex w-full max-w-screen items-center justify-center gap-2 overflow-visible px-4 py-1.5 transition-shadow duration-300 before:absolute before:top-0 before:left-1/2 before:z-[1] before:h-px before:w-screen before:-translate-x-1/2 before:content-[''] after:absolute after:bottom-0 after:left-1/2 after:z-[1] after:h-px after:w-screen after:-translate-x-1/2 after:content-[''] data-[affix=true]:shadow-[0_0_16px_0_black]/8 dark:data-[affix=true]:shadow-[0_0_16px_0_black]">
-        <Link href="/components">
-          <Button variant="default" size="sm" className="cursor-pointer">
+        <Button variant="default" size="sm" className="cursor-pointer" asChild>
+            <Link href="/components">
             Show all Components <MoveRight />
+          </Link>
           </Button>
-        </Link>
       </div>
     </Container>
   );

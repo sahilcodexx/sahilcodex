@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import RepeatSeparator from '../ui/repeat-separator';
 import SectionHeading from '../common/SectionHeading';
+import { LiftedButton } from '@/components/ui/lifted-button';
 
 const CTA = () => {
   return (
@@ -13,10 +14,10 @@ const CTA = () => {
           If you've read this far, you might be interested in what I do.
         </p>
         <div className="mt-4 flex w-full justify-center sm:mt-0 sm:w-auto sm:justify-end">
-          <div className="inset-shadow group inline-flex cursor-pointer items-center self-end rounded-md border border-black/10 bg-black/3 px-2 py-1 text-sm text-black shadow-md dark:border-white/15 dark:bg-white/15 dark:text-white dark:shadow-[0_0_5px_rgba(255,255,255,0.1)]">
-            <Link href={'/contact'}>
-              <div className="relative z-20 flex items-center gap-2 transition-[gap] duration-300 group-hover:gap-8">
-                <div className="h-5 w-5 shrink-0 overflow-hidden rounded-full">
+          <LiftedButton asChild>
+            <Link href="/contact">
+              <span className="relative z-10 flex items-center">
+                <span className="size-5 shrink-0 overflow-hidden rounded-full bg-neutral-100 shadow-[0_1px_3px_rgb(0_0_0/0.25)] dark:bg-neutral-300">
                   <Image
                     alt="Sahil's avatar"
                     width={20}
@@ -25,33 +26,36 @@ const CTA = () => {
                     src="/avatar.avif"
                     style={{ color: 'transparent' }}
                   />
-                </div>
-                <div className="absolute left-6 flex -translate-x-full transform items-center gap-0 opacity-0 transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3 w-3"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5v14"></path>
-                  </svg>
-                  <div className="mr-2 ml-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-[8px] dark:bg-white/10">
-                    You
-                  </div>
-                </div>
-                <span className="relative ml-0 block text-sm font-bold whitespace-nowrap transition-[margin-left] duration-300 group-hover:ml-4">
+                </span>
+                <span className="w-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-11 group-focus-visible:w-11 motion-reduce:transition-none">
+                  <span className="flex w-11 items-center gap-1 pl-2 opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-3 shrink-0 opacity-60"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" />
+                    </svg>
+                    <span className="flex size-5 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[8px] font-medium shadow-[inset_0_1px_1px_rgb(255_255_255/0.1)] dark:border-black/10 dark:bg-black/5 dark:shadow-[inset_0_1px_1px_rgb(0_0_0/0.06)]">
+                      You
+                    </span>
+                  </span>
+                </span>
+                <span className="relative ml-2 block text-sm font-bold whitespace-nowrap">
                   Book A Free Call
                 </span>
-              </div>
+              </span>
             </Link>
-          </div>
+          </LiftedButton>
         </div>
       </div>
     </>

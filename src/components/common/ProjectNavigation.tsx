@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { LiftedButton as Button } from '@/components/ui/lifted-button';
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from 'next/link';
@@ -36,7 +36,7 @@ export function ProjectNavigation({ slug }: { slug?: string }) {
                 <div className="flex items-center gap-3">
                   <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
                   <div>
-                    <div className="text-muted-foreground text-xs">
+                    <div className="text-xs opacity-70">
                       Previous project
                     </div>
                     <div className="font-medium text-wrap">
@@ -60,7 +60,7 @@ export function ProjectNavigation({ slug }: { slug?: string }) {
               <Link href={`/projects/${next.slug}`}>
                 <div className="flex items-center gap-3">
                   <div>
-                    <div className="text-muted-foreground text-xs">
+                    <div className="text-xs opacity-70">
                       Next project
                     </div>
                     <div className="font-medium text-wrap">{next.title}</div>

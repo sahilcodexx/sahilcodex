@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { LiftedButton as Button } from '@/components/ui/lifted-button';
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
@@ -31,7 +31,7 @@ export function BlogNavigation({ slug }: { slug?: string }) {
                 <div className="flex items-center gap-3">
                   <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
                   <div>
-                    <div className="text-muted-foreground text-xs">Previous blog</div>
+                    <div className="text-xs opacity-70">Previous blog</div>
                     <div className="font-medium text-wrap">{previous.title}</div>
                   </div>
                 </div>
@@ -51,7 +51,7 @@ export function BlogNavigation({ slug }: { slug?: string }) {
               <Link href={`/blogs/${next.slug}`}>
                 <div className="flex items-center gap-3">
                   <div>
-                    <div className="text-muted-foreground text-xs">Next blog</div>
+                    <div className="text-xs opacity-70">Next blog</div>
                     <div className="font-medium text-wrap">{next.title}</div>
                   </div>
                   <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1" />
