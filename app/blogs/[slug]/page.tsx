@@ -179,7 +179,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="screen-line-bottom">
             <h1
               data-slot="doc-title"
-              className="px-4 text-3xl font-semibold tracking-tight text-balance md:max-w-md"
+              className={`px-4 font-semibold tracking-tight text-balance ${meta.compactTitle ? 'text-2xl sm:text-[28px]' : 'text-3xl md:max-w-md'}`}
             >
               {meta.title}
             </h1>

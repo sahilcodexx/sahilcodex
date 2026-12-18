@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { ZoomableImage } from '@/components/projects/ZoomableImage';
 import CopyButton from '@/components/ui/copy-button';
+import { ProjectComponents } from '@/components/projects/ProjectComponents';
 
 interface ImageProps {
   src: string;
@@ -20,6 +21,11 @@ interface CodeProps {
 }
 
 export const BlogComponents = {
+  // Use the existing Markdown table UI for both articles and project pages.
+  table: ProjectComponents.table,
+  thead: ProjectComponents.thead,
+  th: ProjectComponents.th,
+  td: ProjectComponents.td,
   // Image tag
   img: ({ src, alt, ...props }: ImageProps) => (
     <ZoomableImage
