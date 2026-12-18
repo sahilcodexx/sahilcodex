@@ -3,7 +3,7 @@ import { Separator } from "@/components/ui/separator";
 import Container from "@/components/layouts/Container";
 import { resumeConfig } from "@/config/resume";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sahilcodex.vercel.app";
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Resume — Professional Profile & Experience",

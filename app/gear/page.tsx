@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GearsPage from "@/components/gear/Gear";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sahilcodex.vercel.app";
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Gears & Development Setup",

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Projects from '@/components/projects/ProjectList';
 import { getMarkdownSlugs, getMarkdownContent } from '@/lib/markdown';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Projects — Frontend Apps & Open Source Engineering',

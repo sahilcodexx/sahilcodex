@@ -3,7 +3,7 @@ import Container from "@/components/layouts/Container";
 import { Separator } from "@/components/ui/separator";
 import ExperienceContent from "@/components/experience/ExperienceContent";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sahilcodex.vercel.app";
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Work Experience — Professional Engineering Journey",

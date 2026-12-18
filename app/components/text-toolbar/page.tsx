@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -20,10 +21,15 @@ export default function Page() {
 }`;
 
 export const metadata: Metadata = {
+  twitter: { card: 'summary_large_image', title: 'Text Toolbar - UI Components | Sahil', description: 'Rich interactive text formatting toolbar with live selection tracking, color wheel palette, typography controls, and popover actions. Built with Radix UI.', images: ['/og-image.webp'], creator: '@sahilcodex' },
+  alternates: { canonical: `${siteUrl}/components/text-toolbar` },
   title: 'Text Toolbar - UI Components | Sahil',
   description:
     'Rich interactive text formatting toolbar with live selection tracking, color wheel palette, typography controls, and popover actions. Built with Radix UI.',
   openGraph: {
+    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'Text Toolbar - UI Components | Sahil' }],
+    url: `${siteUrl}/components/text-toolbar`,
+    type: 'website',
     title: 'Text Toolbar - UI Components | Sahil',
     description:
       'Rich interactive text formatting toolbar with live selection tracking, color wheel palette, typography controls, and popover actions.',

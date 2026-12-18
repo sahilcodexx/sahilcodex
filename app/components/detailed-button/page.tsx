@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -24,10 +25,15 @@ export default function Page() {
 }`;
 
 export const metadata: Metadata = {
+  twitter: { card: 'summary_large_image', title: 'Detailed Button - UI Components | Sahil', description: 'Tactile four-variant button with inset gloss, gradient border, spring press feedback, and reduced-motion support. Built with Motion and shadcn/ui.', images: ['/og-image.webp'], creator: '@sahilcodex' },
+  alternates: { canonical: `${siteUrl}/components/detailed-button` },
   title: 'Detailed Button - UI Components | Sahil',
   description:
     'Tactile four-variant button with inset gloss, gradient border, spring press feedback, and reduced-motion support. Built with Motion and shadcn/ui.',
   openGraph: {
+    images: [{ url: '/og-image.webp', width: 1200, height: 630, alt: 'Detailed Button - UI Components | Sahil' }],
+    url: `${siteUrl}/components/detailed-button`,
+    type: 'website',
     title: 'Detailed Button - UI Components | Sahil',
     description:
       'Tactile four-variant button with inset gloss, gradient border, spring press feedback, and reduced-motion support.',

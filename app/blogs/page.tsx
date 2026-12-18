@@ -3,7 +3,7 @@ import Blogs from '@/components/blog/BlogList';
 import { getMarkdownSlugs, getMarkdownContent } from '@/lib/markdown';
 import { formatDate } from '@/lib/utils';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sahilcodex.vercel.app';
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Blog — Web Development, React & Next.js Tutorials',
