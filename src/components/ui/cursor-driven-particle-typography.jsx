@@ -81,7 +81,7 @@ export function CursorDrivenParticleTypography({
     particleDensity = 6,
     dispersionStrength = 15,
     returnSpeed = 0.08,
-    color
+    color = ""
 }) {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);

@@ -91,22 +91,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const { meta, content } = post;
 
-  // Clean content by removing the first H1 heading and first paragraph to avoid duplication
+  // Remove the first H1 because the page already renders the title.
   let cleanContent = content;
   const lines = content.split('\n');
   const headingIndex = lines.findIndex((line) => line.trim().startsWith('# '));
   if (headingIndex !== -1) {
     // Remove the heading
     lines.splice(headingIndex, 1);
-    // Remove trailing empty lines and the first paragraph
-    while (headingIndex < lines.length) {
-      if (lines[headingIndex].trim() === '') {
-        lines.splice(headingIndex, 1);
-      } else {
-        lines.splice(headingIndex, 1); // remove the paragraph
-        break;
-      }
-    }
+
   }
 
   // Also remove any leading dividers (---) and empty lines at the start of the remaining content

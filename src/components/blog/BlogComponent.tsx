@@ -111,7 +111,7 @@ export const BlogComponents = {
   ),
 
   pre: ({ children, ...props }: ChildrenProps) => {
-    const getRawText = (node: React.ReactNode): string => {
+    const getRawText = (node: unknown): string => {
       if (!node) return '';
       if (typeof node === 'string' || typeof node === 'number') {
         return node.toString();
@@ -119,7 +119,12 @@ export const BlogComponents = {
       if (Array.isArray(node)) {
         return node.map(getRawText).join('');
       }
-      if (React.isValidElement(node)) {
+      if (
+        React.isValidElement(node) &&
+        typeof node.props === 'object' &&
+        node.props !== null &&
+        'children' in node.props
+      ) {
         return getRawText(node.props.children);
       }
       return '';

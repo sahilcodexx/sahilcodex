@@ -8,7 +8,7 @@ import Blog from '@/components/blog/Blog';
 import CTA from '@/components/landing/CTA';
 import Setup from '@/components/landing/Setup';
 import { getMarkdownSlugs, getMarkdownContent } from '@/lib/markdown';
-import { fetchRepoStars, fetchGitHubContributions } from '@/api/github';
+import { fetchRepoStars } from '@/api/github';
 import TopBanner from '@/components/ui/top-banner';
 import { formatDate } from '@/lib/utils';
 
@@ -26,7 +26,6 @@ const sectionIds = {
 export default async function Home() {
   // 1. Fetch GitHub stats on the server
   const stars = await fetchRepoStars();
-  const contributions = await fetchGitHubContributions();
 
   // 2. Load Blogs dynamically on the server
   const blogSlugs = await getMarkdownSlugs('blog');
@@ -116,7 +115,7 @@ export default async function Home() {
       </section>
 
       <section id={sectionIds.featured}>
-        <Featured contributions={contributions} />
+        <Featured />
       </section>
 
       <section id={sectionIds.blog}>

@@ -25,6 +25,8 @@ const navList = [
   { name: 'Components', href: '/components' },
   { name: 'Blogs', href: '/blogs' },
   { name: 'Projects', href: '/projects' },
+  { name: 'About', href: '/about' },
+  { name: 'Work', href: '/work' },
 ];
 
 const Navbar = () => {
