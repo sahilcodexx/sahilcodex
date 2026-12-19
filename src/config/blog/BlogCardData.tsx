@@ -3,7 +3,7 @@ export const BlogCardData = [
     title: 'SEO vs AEO in 2026',
     slug: 'seo-vs-aeo-2026',
     description:
-      'SEO vs AEO through a real Next.js portfolio audit: canonical URLs, sitemaps, JSON-LD, AI search crawlers, and what I expect in 2027.',
+      'SEO vs AEO beyond checklists: broken-page experiments, a downloadable HTML probe, claim-level citation review, and a practical measurement protocol.',
     image: '/blogimage/google-ai-mode-search.webp',
     tags: ['SEO', 'AEO', 'Next.js', 'Web Development'],
     date: '2026-12-18',

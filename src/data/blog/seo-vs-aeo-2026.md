@@ -1,10 +1,11 @@
 ---
 title: 'SEO vs AEO in 2026'
-description: 'SEO vs AEO through a real Next.js portfolio audit: canonical URLs, sitemaps, JSON-LD, AI search crawlers, and what I expect in 2027.'
+description: 'SEO vs AEO beyond checklists: broken-page experiments, a downloadable HTML probe, claim-level citation review, and a practical measurement protocol.'
 image: '/blogimage/google-ai-mode-search.webp'
 compactTitle: true
 tags: ['SEO', 'AEO', 'Next.js', 'Web Development']
 date: '2026-12-18'
+dateModified: '2026-12-19'
 isPublished: true
 ---
 
@@ -12,30 +13,40 @@ isPublished: true
 
 I wanted my portfolio to show up when someone searched for my work. Then I started thinking about the other version of that question: what happens when someone asks an AI assistant who SahilCodex is, instead of opening my website? That sent me back through my own Next.js code. The interesting part was how much of the work was still ordinary web development.
 
-This post covers what SEO and AEO mean, the problems we found in my portfolio, and the code behind the fixes. The 2027 section is my outlook, not a list of things that have already happened.
+The harder question is what happens after the page becomes accessible. A crawler can fetch my site and an assistant can still describe the wrong project, use an old source, or never mention the portfolio at all. Adding a sitemap does not explain any of those outcomes.
 
-One thing upfront: the implementation has been tested. I do not have measured traffic growth or AI citation results to attach to it yet.
+I want to separate the parts we can test in our own app from the decisions made by a search system we do not control. The audit and the controlled HTML experiment below have been run. The cross-platform citation evaluation is a proposed next experiment; I have not collected those results.
 
 *Cover image: Google, from [A closer look inside AI Mode](https://blog.google/products-and-platforms/products/search/ai-mode-development/), June 2025. The interface shown is a product illustration from that announcement; current interfaces can differ.*
 
-## 1. SEO, AEO, and GEO: What Actually Changes?
+## 1. The Failure Happens Before the Citation
 
-**SEO** means search engine optimization. **AEO** means answer engine optimization. **GEO** means generative engine optimization. People use the last two terms when talking about visibility in generated answers.
+SEO means search engine optimization. AEO means answer engine optimization; GEO is another term used around generative search visibility. The terminology matters less to me than identifying where the page stopped being useful.
 
-For a developer, the useful distinction is between a page being found and information from that page being used to answer a question. Those outcomes overlap, but they are not interchangeable.
+I use this sequence as a debugging model, not a description of every vendor's internal architecture:
 
-| Term | What I use it to describe | What I would check |
+```text
+Discovered → fetched → usable content extracted
+           → candidate source for a question
+           → supports a claim → may receive a citation
+```
+
+Some systems fetch pages directly. Others rely on search indexes. A generated answer can combine several sources. There is no reason to assume a single universal pipeline or a public ranking formula.
+
+| Failure | Concrete portfolio example | What I can investigate |
 | --- | --- | --- |
-| SEO | Helping people discover the right page through search | Indexed URLs, queries, clicks, selected canonical |
-| AEO | Making a page useful as a source for a direct answer | Whether an answer cites it and gets its facts right |
-| GEO | Visibility within generative search experiences | Which pages are referenced, and for which questions |
-| Agentic search | A system navigating or taking actions for someone | Whether links and controls work without guessing |
+| Discovery | A project exists but no ordinary page links to it | Inbound anchors and sitemap inclusion |
+| Access | The URL works for me but receives a challenge elsewhere | Status, headers, hosting logs, verified crawler requests |
+| Extraction | The introduction exists only inside a script payload | Visible text in initial HTML and rendered DOM |
+| Relevance | A React question retrieves a general profile instead of the implementation | Whether the project page actually answers that question |
+| Identity | A source describes a different developer with the same name | Profile links, handles, author references, consistent facts |
+| Support | The answer says a planned tool is already available | Whether the cited page supports that exact claim |
 
-These are working distinctions, not separate standards you install. An answer can also appear inside a conventional search engine.
+A `200` response only answers part of the access question. A valid Person graph only describes identity. Neither is evidence that a particular system selected the page for a particular answer.
 
-Google describes its AI search features as using its search systems to retrieve relevant pages. Its guidance treats this work as part of SEO. That does not establish how every other assistant chooses sources. [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+Google describes grounding through search and query fan-out: one question can produce several related searches. That makes a single keyword-position check incomplete for understanding an AI answer. This is documented Google behavior, not proof that another platform uses the same implementation. [Google's AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 
-My starting point was simple: make the existing portfolio easier to find, read, and verify before adding anything new.
+For a question like “what has SahilCodex built with React?”, I would inspect whether the answer cites a project that actually uses React, rather than treating any mention of my name as success. A biography and a project case study serve different questions.
 
 ## 2. An AI Answer and a Model's Memory Are Different Things
 
@@ -71,49 +82,19 @@ If you are building a similar app, my [App Router article](/blogs/approuter) cov
 
 A canonical identifies the preferred URL for a document. In my case, several component pages had their own content but inherited the homepage canonical from the root layout.
 
-Here is a reduced example of the route-level metadata pattern. The title and description come from existing content, not a second set of SEO copy:
+The bug was inheritance, not a missing title. A root-level canonical looked reasonable on the homepage, then became the wrong default for several unrelated documents.
 
-```tsx
-// app/blogs/[slug]/page.tsx
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getMarkdownContent } from '@/lib/markdown';
-import { siteUrl } from '@/lib/seo';
+The assertion I want is not “a canonical exists.” It is “this document has exactly one canonical, and it equals the preferred URL for this document.” Those are different tests:
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getMarkdownContent('blog', slug);
-  if (!post) notFound();
-
-  const url = `${siteUrl}/blogs/${slug}`;
-  const image = post.meta.image || '/og-image.webp';
-
-  return {
-    title: post.meta.title,
-    description: post.meta.description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: 'article',
-      title: post.meta.title,
-      description: post.meta.description,
-      url,
-      images: [image],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.meta.title,
-      description: post.meta.description,
-      images: [image],
-    },
-  };
-}
+```python
+# A homepage canonical is valid HTML, but wrong for this article.
+expected = 'https://sahilcodex.vercel.app/blogs/seo-vs-aeo-2026'
+assert document.canonicals == [expected]
 ```
 
-The root layout supplies `metadataBase` and a title template. The real route also includes publication and author fields. This example only shows the parts relevant to the URL and sharing data. [Next.js metadata reference](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+That assertion catches both an inherited homepage URL and duplicate canonical elements. It does not tell us which canonical Google eventually selects. That needs a separate observation in Search Console.
+
+For this app, route metadata reads the title and description from the Markdown frontmatter. The root layout supplies the base URL and title template; each article supplies its own canonical and sharing fields. Inspect the emitted result rather than assuming the object merge produced what you intended. [Next.js metadata reference](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
 
 ### Do Not Use Build Time as a Revision Date
 
@@ -300,39 +281,244 @@ SEO_TEST_BASE_URL=http://localhost:3100 python scripts/check-seo.py
 
 The validation script is part of this repository, not a built-in Next.js command. It fetches sitemap URLs and checks the HTML. A successful build alone would not tell me that the right canonical was rendered.
 
-## 8. How I Would Measure AEO Without Making Up a Score
+## 8. Test Extraction, Not Just Whether a String Exists
 
-I want to track a few repeatable questions:
+There is a trap in checking server HTML with `curl | grep`. A sentence can appear in Next.js's serialized data without appearing as readable article text. That is especially relevant when the thing being checked is the missing LazyVim introduction.
 
-- Who is SahilCodex?
-- What projects has SahilCodex built?
-- What technologies does Sahil Singh use?
+I would check three representations separately:
 
-For each check, I would record the service, model if available, date, whether web search was enabled, exact question, cited URLs, and factual mistakes. I would also look at search queries, indexing status, and referrals where they are available.
+1. The Markdown source: what I wrote.
+2. Text and structured data in the initial HTML: what a direct fetch exposes.
+3. The hydrated DOM: what the browser eventually presents.
 
-A single answer is a sample. It is not a stable ranking position or evidence that everyone will receive the same result.
+Google documents crawling, rendering, and indexing as separate phases for JavaScript pages. That does not mean every assistant executes the same JavaScript or waits for the same content. [Google's JavaScript SEO documentation](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 
-I have not collected that baseline yet. Until I do, claiming that the audit improved AI recommendations would be guessing.
+Here is a small diagnostic for the second representation. It deliberately ignores script, style, and template contents instead of searching the entire response as a string:
 
-## 9. What I Expect in 2027
+```python
+import json
+import sys
+import urllib.request
+from html.parser import HTMLParser
 
-This section is my prediction, not a report of future product behavior.
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hidden = 0
+        self.text = []
+        self.links = []
+        self.canonicals = []
 
-### Project Evidence Will Be More Useful Than More Profile Copy
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in {"script", "style", "template"}:
+            self.hidden += 1
+        if tag == "a" and not self.hidden:
+            self.links.append(attrs.get("href", ""))
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonicals.append(attrs.get("href"))
 
-My bet is that a working demo, a repository, and an explanation of an actual implementation decision will remain useful sources. I would spend time documenting a real bug or tradeoff before adding another paragraph about being passionate about technology.
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "template"}:
+            self.hidden = max(0, self.hidden - 1)
 
-That is also the direction I want for my [project pages](/projects): show enough work that someone can inspect it.
+    def handle_data(self, data):
+        if not self.hidden:
+            self.text.append(data)
 
-### Accuracy Will Matter Beyond the Click
+request = urllib.request.Request(sys.argv[1])
+with urllib.request.urlopen(request, timeout=20) as response:
+    status = response.status
+    headers = response.headers
+    html = response.read().decode("utf-8")
 
-For a portfolio, I care whether the answer gets my role and contribution right. A citation that sends someone to the correct project matters more to me than an impressive-looking mention attached to the wrong facts.
+doc = Document()
+doc.feed(html)
+print(json.dumps({
+    "status": status,
+    "x_robots_tag": headers.get("X-Robots-Tag"),
+    "canonicals": doc.canonicals,
+    "links": doc.links,
+    "text": " ".join(" ".join(doc.text).split()),
+}, indent=2))
+```
 
-I expect that to become a bigger part of how I review the site. I cannot predict how any particular assistant will measure it.
+Save it as `inspect_page.py` and run it against the URL you want to inspect. The script reads public pages; it does not submit forms or execute page JavaScript.
 
-### Maintenance Will Outlast the Checklist
+It is not a browser visibility detector. CSS-hidden navigation may still be included, and it cannot establish indexing or citation eligibility. For an article, I would search the output for an exact paragraph, then compare it with the browser DOM and the source file. Inspect response headers as well as meta robots tags; this small script reports the header, while the repository's fuller validator checks the metadata.
 
-Profiles change, demos stop working, and old examples need review. A sitemap or Person graph can become stale too. I expect keeping those connections accurate to be more useful than chasing each new optimization acronym.
+The missing introduction and the JSON-LD delivery issue were useful because each had a testable before/after condition. “Make the site more AI-friendly” did not.
+
+### A Small Experiment: Can the Audit Detect a Broken Page?
+
+I made four small HTML fixtures to test that question. They are controlled examples, not a sample of search engines or a measurement of how often these failures occur on the web.
+
+Every fixture returns the same simulated `200` status. Every fixture contains the target sentence somewhere in its HTML, a canonical link, and parseable JSON-LD. That makes them pass a deliberately weak presence-only check.
+
+Then I checked three contracts: the sentence must exist outside script/style/template payloads, the canonical must match the expected article URL, and the expected Person identifier must exist in the graph.
+
+| Fixture | What I deliberately changed | Presence-only check | Contract checks |
+| --- | --- | --- | --- |
+| Healthy control | Nothing | Pass | Pass |
+| Payload-only paragraph | Moved the target sentence into a script | Pass | Fails text extraction |
+| Wrong canonical | Pointed the article canonical at the homepage | Pass | Fails canonical equality |
+| Missing identity | Kept valid WebSite JSON-LD but removed Person | Pass | Fails identity presence |
+
+Those are actual outputs from the fixture run. All three intentionally broken cases passed the weak check; none passed the stronger one. The healthy control passed both. This demonstrates the chosen assertions, not a universal false-positive rate or an improvement in AI citations.
+
+The useful part is that you can change the fixtures and try to break the test yourself. If you remove an assertion, which bad document starts passing again?
+
+[Download the complete Python probe](/blog-assets/seo-audit-probe.py) and [inspect the saved fixture output](/blog-assets/seo-audit-fixture-results.json). It uses the standard library and includes the fixtures, parser, and command-line entry point.
+
+```bash
+python seo-audit-probe.py --self-test
+
+python seo-audit-probe.py \
+  https://sahilcodex.vercel.app/blogs/seo-vs-aeo-2026 \
+  --canonical https://sahilcodex.vercel.app/blogs/seo-vs-aeo-2026 \
+  --person-id 'https://sahilcodex.vercel.app/#person' \
+  --excerpt 'I wanted my portfolio to show up when someone searched for my work.'
+```
+
+The second command inspects whichever version is deployed at that URL. A local build can be tested by replacing only the fetch URL with its localhost address; the expected canonical and identity still use the public origin.
+
+Passing these checks is deliberately narrower than an SEO audit. The probe does not evaluate robots policies, meta robots, redirects, CSS visibility, external references, or indexing. It follows redirects through Python's HTTP client, so inspect the redirect chain separately when diagnosing URL variations. It also cannot prove that an author claim is true just because the expected Person ID is present.
+
+That last limitation matters: a schema assertion checks our document contract, not somebody else's identity verification process.
+
+## 9. A Citation Is Not Automatically Evidence
+
+Suppose an assistant says that a project supports offline transcription and cites the portfolio. I would open the cited URL and ask whether the page actually supports that statement, and whether it describes a plan or a shipped feature.
+
+Those are different errors:
+
+- **Wrong identity:** the answer refers to another Sahil Singh.
+- **Wrong project:** it attributes one project's functionality to another.
+- **Wrong status:** it presents a planned feature as available today.
+- **Unsupported claim:** the cited page does not establish the statement at all.
+- **Stale claim:** the source was once accurate but no longer describes the current project.
+
+The planned Linux dictation project is a useful boundary case. A mention is not helpful if the answer invents a release or sends someone to a demo that does not exist. I would rather receive an accurate answer about a plan than an enthusiastic recommendation built on the wrong status.
+
+### Review the Claim, Its Status, and Its Source Separately
+
+For the Linux dictation project, I would write down a reference record before evaluating answers:
+
+```json
+{
+  "project": "Linux Dictation",
+  "source": "/projects/linux-dictation",
+  "status": "planning",
+  "available_demo": false,
+  "local_transcription": "planned",
+  "model_choice": "not yet selected"
+}
+```
+
+Those values come from the existing project page. The page says it is in planning and that model choice still needs evaluation. The record is not a new product spec or an assertion that the planned behavior already works.
+
+Now compare two hypothetical answer claims:
+
+| Hypothetical claim | How I would mark it | Why |
+| --- | --- | --- |
+| “SahilCodex is planning a local Linux dictation app.” | Supported | Preserves the current status |
+| “Download SahilCodex's offline dictation app, powered by a selected model.” | Unsupported | Invents availability and a model decision |
+
+Both answers could include the same correct URL. Counting the URL alone would hide the difference.
+
+A record like this also makes maintenance explicit. If the app ships later, update the reference record and retain the old one with its observation date. Otherwise an evaluation can punish a correct new answer for disagreeing with an outdated answer key.
+
+This changes what I want from a case study. Technologies alone are weak evidence for questions about behavior. A useful explanation connects a decision to the code, states the limitation, and points to a demo or repository where that claim can be inspected.
+
+I would keep those facts close together in the article instead of relying on someone reading the homepage first. That is my editorial choice for making a passage understandable on its own, not a claim about a preferred chunk size or token count inside an undisclosed retrieval system.
+
+A descriptive meta description does not replace that passage either. Google says snippets can come from page content and can vary with the query. [Google's snippet documentation](https://developers.google.com/search/docs/appearance/snippet)
+
+## 10. The Experiment I Would Actually Run
+
+Asking “Who is SahilCodex?” once mostly tests a branded lookup. It says little about discovery when someone does not already know my handle.
+
+I would start with a small fixed query set, divided by intent:
+
+| Bucket | Example question | What a useful answer would establish |
+| --- | --- | --- |
+| Branded | Who is SahilCodex? | Correct identity and portfolio URL |
+| Project-specific | What is the status of SahilCodex's Linux dictation project? | Planned status without an invented release |
+| Technical | How can a Next.js article lose its opening paragraph? | Relevant explanation, whether or not it cites my post |
+| Comparative | Is AEO separate from SEO for a developer portfolio? | Supported distinctions rather than a product pitch |
+
+These are proposed test prompts, not evidence that these queries have search volume or that my page deserves to appear for them.
+
+### Keep the Conditions in the Record
+
+For each run I would save the exact prompt, date, service, model label when exposed, search setting, language, region when known, answer text, citations, and the pages those citations resolve to. If the platform does not expose a setting, record it as unknown rather than guessing.
+
+Use fresh conversations for repeated samples so earlier messages do not supply the answer. Run the same prompts on separate occasions. A model label and a prompt alone are not enough to make the experiment perfectly reproducible: the provider can change retrieval, indexes, and serving behavior.
+
+This is a proposed record format, not a row of actual results:
+
+```json
+{
+  "query_id": "project-status-01",
+  "service": null,
+  "model_label": null,
+  "search_enabled": null,
+  "checked_at": null,
+  "answer_saved_at": null,
+  "citation_urls": [],
+  "identity_correct": null,
+  "project_status_correct": null,
+  "claim_support_notes": null
+}
+```
+
+### Separate Coverage from Correctness
+
+For a defined sample, I could report the fraction of answers that link to the portfolio. I would report the numerator and denominator alongside it. I would separately review factual correctness and whether each citation supports the associated claim.
+
+That prevents a misleading result where mentions increase but answers become less accurate. An uncited answer might also be correct; correctness and attribution are separate observations.
+
+I would not combine everything into a weighted “AEO score.” I have no validated reason to decide that a branded mention is worth twice as much as an accurately supported project citation.
+
+### Count the Right Denominator
+
+Suppose I get several answers to the same question. Before calculating anything, I would define what counts as a run and what counts as a supported citation:
+
+```text
+Portfolio citation coverage:
+  completed answers with at least one portfolio citation
+  / all completed answers in this query bucket
+
+Reviewed citation support:
+  supported claim–source pairs
+  / all claim–source pairs actually reviewed
+
+Correct project status:
+  answers that correctly state the project's status
+  / completed answers to the status question
+```
+
+These are operational definitions for this proposed experiment, not industry-standard metrics. I would keep errored or interrupted runs in the log and report their count separately instead of silently dropping inconvenient outcomes. If no answer completes or no citation is reviewed, the corresponding ratio is undefined, not zero.
+
+There are two traps here. First, several citations attached to one answer do not create several independent answers. Second, repeating one prompt in one session does not give the same variety of evidence as testing different intents on separate days. I would show counts by query and date before presenting a pooled percentage.
+
+If I change how I label “supported” halfway through, I need to re-review earlier observations or mark a new evaluation version. Otherwise the before/after comparison is partly measuring my changing rubric.
+
+### Change One Thing, Then Be Careful About Causality
+
+For an initial experiment, choose one intervention: for example, add a missing ordinary internal link. Record its deployment time, keep the query set fixed, and retain the same observation format before and after. Keep some questions out of the editing process as a check against writing only for the exact prompts being tested.
+
+That still does not prove the link caused a later citation. Recrawling delays, new competing pages, model changes, and ordinary answer variation are all alternative explanations. This would be an observational portfolio experiment, not a randomized trial.
+
+I have not collected this baseline yet. Until it exists, the honest result of the audit is a verified implementation, not an improvement in AI recommendations.
+
+## 11. What That Means for 2027
+
+My prediction is that the difficult part will be maintaining accurate evidence across the portfolio, repositories, and project websites. I do not have evidence for a coming universal AEO ranking factor or a date when assistants will replace search results.
+
+The tradeoff I would make today is concrete: spend less time repeating a general bio, and more time documenting a real project decision with its limitations. Then test whether the pages are discoverable, whether the right passage is available, and whether an answer using it stays accurate.
+
+If that does not improve anything measurable, I want the records to make that visible too.
 
 ## Common Mistakes I Would Avoid
 
@@ -350,6 +536,9 @@ For this portfolio, the useful work was specific: correct the canonicals, comple
 
 ## Resources
 
+- [Google: JavaScript crawling, rendering, and indexing](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Google: Snippets and page content](https://developers.google.com/search/docs/appearance/snippet)
+
 - [Google: Optimizing for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [OpenAI: Search and training crawlers](https://developers.openai.com/api/docs/bots)
 - [Google: Building a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
@@ -358,4 +547,4 @@ For this portfolio, the useful work was specific: correct the canonicals, comple
 - [Next.js: Metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
 - [Next.js: JSON-LD](https://nextjs.org/docs/app/guides/json-ld)
 
-*Technical checks and references reviewed on December 18, 2026. Product images are credited to Google and linked to their original announcements. They do not show this portfolio's search performance.*
+*Published December 18, 2026; substantially revised December 19, 2026. Product images are credited to Google and linked to their original announcements. They do not show this portfolio's search performance.*
