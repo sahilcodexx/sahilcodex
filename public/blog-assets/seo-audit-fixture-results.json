@@ -1,0 +1,49 @@
+{
+  "scope": "four synthetic fixtures; not a crawler benchmark",
+  "results": [
+    {
+      "fixture": "healthy",
+      "weak_pass": true,
+      "checks": {
+        "http_200": true,
+        "canonical_matches": true,
+        "excerpt_in_text": true,
+        "person_present": true
+      },
+      "pass": true
+    },
+    {
+      "fixture": "payload_only",
+      "weak_pass": true,
+      "checks": {
+        "http_200": true,
+        "canonical_matches": true,
+        "excerpt_in_text": false,
+        "person_present": true
+      },
+      "pass": false
+    },
+    {
+      "fixture": "wrong_canonical",
+      "weak_pass": true,
+      "checks": {
+        "http_200": true,
+        "canonical_matches": false,
+        "excerpt_in_text": true,
+        "person_present": true
+      },
+      "pass": false
+    },
+    {
+      "fixture": "identity_missing",
+      "weak_pass": true,
+      "checks": {
+        "http_200": true,
+        "canonical_matches": true,
+        "excerpt_in_text": true,
+        "person_present": false
+      },
+      "pass": false
+    }
+  ]
+}
