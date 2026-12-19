@@ -11,7 +11,25 @@ Already pushed to main:
 - `8a5a2a6`: canonical and social metadata.
 - `7c8ba55`: article introduction restoration, About/Work navigation, four TypeScript fixes.
 
-The AI search, article, and presentation changes below are included in the pending commit batch requested by the owner. Check Git and Vercel deployment status before reporting which changes are live.
+The implementation and article revision history is recorded below. The owner has requested committing and pushing the latest revision. Check Git and Vercel deployment status before reporting which changes are live.
+
+## Reproducible value pass — December 19, 2026
+
+The owner requested substantially more original value beyond common SEO advice. Expanded the article to about 4,600 words including code, cut generic metadata boilerplate, and added a runnable controlled experiment rather than invented AI-search results.
+
+Added `public/blog-assets/seo-audit-probe.py` (standard library only) and `public/blog-assets/seo-audit-fixture-results.json`. Four synthetic HTML fixtures isolate a healthy control, script-payload-only paragraph, wrong canonical, and missing Person graph. All four pass a deliberately weak presence-only policy; the three deliberately broken fixtures fail the corresponding contract checks. These are actual deterministic local outputs, explicitly not real search-engine measurements, a universal error rate, or evidence of AI citation improvement. The article links to the downloadable source and saved output, explains limitations, and gives commands to reproduce the fixtures and inspect a deployed or local page.
+
+Also added a claim/status review grounded in the existing Linux Dictation project (planning, no live demo, model choice unevaluated), hypothetical supported/unsupported answer examples clearly labelled as such, explicit metric denominators, treatment of errored runs and undefined ratios, correlated samples, versioned evaluation rubrics, and causal limits. No project content was edited. The proposed cross-platform AI citation study remains unrun.
+
+Executed: production build, lint, standalone TypeScript, all 34 sitemap/metadata checks, Python and JSON fenced-example parsing, exact fixture-output reproduction, successful probe against the local production article, byte comparison of served downloads against local assets, one H1, styled table markup, source/result links, and whitespace checks. All passed. Other article Markdown files remain unchanged. Source images, button styling, and existing page layout were retained. The owner subsequently requested this pass be committed and pushed; deployment status must be verified separately.
+
+## Article depth revision — December 19, 2026
+
+The owner reported that readers found the new article too basic. Revised only the SEO/AEO article and its matching card description, retaining the route, title, sourced images, original publication date, and presentation. Added a genuine `dateModified: 2026-12-19` for this substantial revision.
+
+Replaced the glossary-heavy opening with a failure model separating discovery, access, extraction, relevance, identity, and claim support. Replaced broad predictions with a proposed evaluation protocol: intent buckets, recorded conditions, repeated samples, held-out questions, citation support review, and limits on causal conclusions. Added a public-page HTML diagnostic that excludes script/style/template payloads, and concrete planned-versus-shipped project examples. Vendor-specific retrieval descriptions are attributed; the proposed pipeline and evaluation are explicitly the author's debugging model, not undisclosed platform facts. No ranking weights, traffic gains, experiment outcomes, or citation improvements were fabricated.
+
+Validation: production build, ESLint, standalone TypeScript, all 34 sitemap URLs, and diff whitespace checks passed. Executed the embedded Python example against the local production article and tested that its parser excludes script/style/template contents. Verified unchanged publication date, updated revision date in BlogPosting, and no changes to other article Markdown files. Sources checked: Google AI search, JavaScript SEO and snippet guidance; OpenAI crawler documentation. The proposed citation experiment has not been run. The owner subsequently requested these revisions be committed and pushed; deployment status must be verified separately.
 
 ## SEO vs AEO article — December 18, 2026
 
