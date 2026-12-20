@@ -1,16 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { ChevronDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import Container from '@/components/layouts/Container';
-import { Separator } from '@/components/ui/separator';
 import ProjectCard from '@/components/projects/ProjectCard';
-import { Badge } from '@/components/ui/badge';
 import SectionHeading from '../common/SectionHeading';
 import RepeatSeparator from '../ui/repeat-separator';
 
 interface ProjectItem {
   id: string;
+  status: string;
   title: string;
   description: string;
   img: {
@@ -29,16 +32,68 @@ interface ProjectItem {
   details: boolean;
 }
 
-const Projects = ({ projects = [] }: { projects?: ProjectItem[] }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+const statusOptions = [
+  { value: 'completed', label: 'Completed' },
+  { value: 'in-progress', label: 'In development' },
+  { value: 'planning', label: 'Upcoming' },
+];
 
+function FilterMenu({ label, value, options, onChange }: {
+  label: string;
+  value: string;
+  options: Array<{ value: string; label: string }>;
+  onChange: (value: string) => void;
+}) {
+  const selected = options.find((option) => option.value === value);
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="sm" className="h-auto min-h-8 max-w-full gap-2 whitespace-normal text-left" aria-label={`${label}: ${selected?.label || 'All'}`}>
+          <span>{selected ? `${label}: ${selected.label}` : `All ${label === 'Technology' ? 'technologies' : 'statuses'}`}</span>
+          <ChevronDown className="size-3.5 shrink-0" aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="max-h-72 overflow-y-auto">
+        <DropdownMenuRadioGroup value={value} onValueChange={onChange} aria-label={label}>
+          <DropdownMenuRadioItem value="">All {label === 'Technology' ? 'technologies' : 'statuses'}</DropdownMenuRadioItem>
+          {options.map((option) => (
+            <DropdownMenuRadioItem key={option.value} value={option.value}>{option.label}</DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function ProjectsView({ projects, queryString }: { projects: ProjectItem[]; queryString: string }) {
+  const params = new URLSearchParams(queryString);
+  const searchQuery = params.get('q') || '';
+  const technologies = [...new Map(projects.flatMap((project) =>
+    project.technologies.map(({ name }) => [name.toLowerCase(), name] as const)
+  )).values()].sort((a, b) => a.localeCompare(b));
+  const technology = technologies.find((name) => name.toLowerCase() === params.get('tech')?.toLowerCase()) || '';
+  const status = statusOptions.find((option) => option.value === params.get('status')?.toLowerCase())?.value || '';
+  const hasFilters = Boolean(searchQuery || technology || status || params.has('tech') || params.has('status'));
+
+  function updateFilters(updates: Record<string, string>, replace = false) {
+    const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries(updates)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    if (nextUrl === `${window.location.pathname}${window.location.search}${window.location.hash}`) return;
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', nextUrl);
+  }
+  const setSearchQuery = (value: string) => updateFilters({ q: value }, true);
+  const clearFilters = () => updateFilters({ q: '', tech: '', status: '' });
+  const query = searchQuery.trim().toLowerCase();
   const filteredProjects = projects.filter((project) => {
-    const query = searchQuery.toLowerCase();
-    return (
-      project.title.toLowerCase().includes(query) ||
+    const matchesSearch = project.title.toLowerCase().includes(query) ||
       project.description.toLowerCase().includes(query) ||
-      project.technologies.some((tech) => tech.name.toLowerCase().includes(query))
-    );
+      project.technologies.some((tech) => tech.name.toLowerCase().includes(query));
+    return matchesSearch && (!technology || project.technologies.some((tech) => tech.name.toLowerCase() === technology.toLowerCase())) &&
+      (!status || project.status === status);
   });
 
   return (
@@ -90,6 +145,7 @@ const Projects = ({ projects = [] }: { projects?: ProjectItem[] }) => {
               data-slot="input-group-control"
               className="border-input file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 h-9 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-base shadow-none ring-0 outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-0 md:text-sm dark:bg-transparent"
               placeholder="Search Projects…"
+              aria-label="Search projects"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -146,12 +202,36 @@ const Projects = ({ projects = [] }: { projects?: ProjectItem[] }) => {
           </div>
         </div>
       </div>
+      <div className="screen-line-bottom flex flex-wrap items-center gap-2 px-4 py-3">
+        <FilterMenu label="Technology" value={technology} options={technologies.map((name) => ({ value: name, label: name }))} onChange={(value) => updateFilters({ tech: value })} />
+        <FilterMenu label="Status" value={status} options={statusOptions} onChange={(value) => updateFilters({ status: value })} />
+        <span role="status" aria-live="polite" aria-atomic="true" className="text-muted-foreground text-xs sm:ml-auto">
+          {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+        </span>
+        {hasFilters && <Button variant="ghost" size="sm" onClick={clearFilters}>Clear filters</Button>}
+      </div>
       <RepeatSeparator cn="dark:opacity-40" />
       <div>
-        <ProjectCard completed={filteredProjects} />
+        {filteredProjects.length ? <ProjectCard completed={filteredProjects} /> : (
+          <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
+            <p className="text-muted-foreground text-sm">No projects match your filters.</p>
+            <Button variant="outline" size="sm" onClick={clearFilters}>Clear filters</Button>
+          </div>
+        )}
       </div>
     </Container>
   );
-};
+}
 
-export default Projects;
+function ProjectsWithFilters({ projects }: { projects: ProjectItem[] }) {
+  const params = useSearchParams();
+  return <ProjectsView projects={projects} queryString={params.toString()} />;
+}
+
+export default function Projects({ projects = [] }: { projects?: ProjectItem[] }) {
+  return (
+    <Suspense fallback={<ProjectsView projects={projects} queryString="" />}>
+      <ProjectsWithFilters projects={projects} />
+    </Suspense>
+  );
+}

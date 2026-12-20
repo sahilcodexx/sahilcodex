@@ -48,9 +48,10 @@ export default async function ProjectsPage() {
 
       return {
         id: slug,
+        status: content?.meta.status?.toLowerCase() || '',
         title: staticData?.title || content?.meta.title || slug,
         subheading: staticData?.subheading || null,
-        statusLabel: content?.meta.status === 'planning' ? 'Upcoming' : undefined,
+        statusLabel: content?.meta.status === 'planning' ? 'Upcoming' : staticData?.statusLabel,
         description: content?.meta.description || '',
         img: {
           src: content?.meta.image || '',
