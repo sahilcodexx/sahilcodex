@@ -13,6 +13,46 @@ Already pushed to main:
 
 The implementation and article revision history is recorded below. The owner has requested committing and pushing the latest revision. Check Git and Vercel deployment status before reporting which changes are live.
 
+## Final verification and commit preparation — December 20, 2026
+
+Owner requested all pending changes be committed in four to five commits and pushed to main. This supersedes the earlier local-only status notes for filtering and Arowhisper. The final changes are prepared as four commits: project filtering, Arowhisper case study/image/data, card-image fit, and this maintenance record. Deployment remains a separate unverified step.
+
+Fixed the cropped Arowhisper card screenshot using object-contain inside the existing h-52 slot, selected only for `/projects/arowhisper.png`. Other card images retain object-cover/object-top. Original screenshot and detail-page presentation remain unchanged.
+
+Final production build, ESLint, standalone TypeScript, whitespace checks, and all 34 SEO routes passed. Production port 3132 browser checks passed for the loaded Arowhisper image with computed object-fit contain, unchanged cover fit on Aro Music, technology/status/search combinations, Back/Forward, reset/order, empty/unknown values, live-beta development status, URL parameter/hash preservation, keyboard menu, and 320px/375px layouts. The planning filter now correctly returns no projects because Linux Dictation is completed. No desktop Arowhisper hardware tests or deployment verification were performed.
+
+## Arowhisper project image — December 20, 2026 (local, not pushed)
+
+Owner supplied `/home/sahilcodex/Downloads/arowisperimg`, inspected as a 4132×2452 PNG screenshot of Arowhisper's speech-model dashboard. Copied unchanged to `public/projects/arowhisper.png`; no crop, conversion, or generated replacement. Added the image to the project's existing Markdown frontmatter and static card entry, with actual source dimensions and contextual alt text in the static entry. Renamed the project title to Arowhisper to match the actual application; retained `/projects/linux-dictation` and the case-study body. Existing homepage, projects listing, detail-page image/zoom, social metadata, and structured data reuse these fields; no UI component or styling changes.
+
+Executed and passed: `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit --incremental false`, all 34 routes via `SEO_TEST_BASE_URL=http://localhost:3131 python3 scripts/check-seo.py`, and `git diff --check`. Targeted HTTP/HTML checks verified the copied and served PNG matches the original byte for byte, image markup on homepage/list/detail, Arowhisper H1 and Open Graph title, social/CreativeWork image URLs, and HTTP 200 from Next image optimization. No fresh browser visual/zoom test was run. No commit, push, or deployment performed.
+
+## Linux Dictation implementation case study — December 20, 2026 (local, not pushed)
+
+The owner explicitly requested a detailed update of the Linux Dictation project using the completed application code. Inspected `/home/sahilcodex/Documents/arowhisper`: Cargo dependencies, README, shared speech state/worker, capture/resampling/VAD, destination selection/paste, settings defaults, cleanup dispatch/fallback, history, packaging documentation, and the local AppImage artifact. This is a source-grounded documentation update, not a fresh runtime verification of the desktop application.
+
+Updated `src/data/projects/linux-dictation.md` to identify Arowhisper, document the workflow and module boundaries, microphone handling, local CPU recognition, streaming differences, model management, Niri/X11 paste, manual-copy fallback on other Wayland compositors, cleanup choices, privacy, history, packaging, and validation limits. Preserved the original problem statement and `/projects/linux-dictation` route. Development status is completed per the owner's report; `isLive` remains false. Removed the unsupported Upcoming timeline, added the actual documentation revision date, and did not invent release dates or benchmarks.
+
+Synced only the Linux entry in `src/config/projects/ProjectCardData.tsx`. Homepage/project-list data mapping now falls back to the existing static status label for non-planning entries; Linux is the only static entry with one, so it displays Completed instead of incorrectly falling back to Building or Live. No styling, card component, layout, dependency, or filter behavior changes were made for this update. Previous uncommitted filter work is retained.
+
+The configured GitHub remote returned HTTP 404 to an unauthenticated public request, so no public repository or download link was added. The local AppImage is documented as a testing artifact; no current-code artifact equivalence or public distribution claim is made. Desktop hardware tests and the Arowhisper Rust test suite were not run for this portfolio documentation change.
+
+Related project/article links were investigated but not implemented. Figart ↔ React state management and Bookmrk ↔ App Router are reasonable topic connections, not claims that the introductory articles document those projects' exact implementations. No strong current article matches Arowhisper's native audio/compositor implementation. Any future related-content block should use explicit curated slugs and ordinary server-rendered anchors, reuse existing typography, and avoid automatic keyword matching or edits to article bodies. The older SEO/AEO article's planned Linux Dictation example describes its earlier state; that article was left unchanged during this project-only update.
+
+Executed: `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit --incremental false`, `SEO_TEST_BASE_URL=http://localhost:3130 python3 scripts/check-seo.py`, targeted HTML/sitemap checks, and `git diff --check` all passed. The SEO validator covered all 34 URLs, metadata, canonicals, JSON-LD, robots, sitemap, 404s, and redirects. Targeted checks verified all detailed sections in visible HTML, one H1, the Completed label and Arowhisper subheading on homepage/project cards, normal project/About/Work anchors, the genuine 2026-12-20 sitemap revision, no unverified repository link, and no edits to other Markdown sources. HTTP checks against a filtered URL verify server HTML, not a fresh browser interaction run. Changes are local and uncommitted; no deployment is claimed.
+
+## Project filtering — December 20, 2026 (local, not pushed)
+
+Owner approved technology and development-status filtering on `/projects`, combined with the existing text search, shareable selections, result count, reset, and empty state. Changes are limited to `app/projects/page.tsx` and `src/components/projects/ProjectList.tsx`, plus this maintenance record. Project Markdown, cards, descriptions, badges, order, and live-availability flags are unchanged.
+
+The server now passes the existing raw development status separately from live availability. Aro Music therefore remains in the In development filter even though its beta is live. Technologies come from project data; status labels map completed / in-progress / planning to Completed / In development / Upcoming. One selection per filter; filters combine with search using AND. Unknown technology/status values safely fall back to All and can be cleared.
+
+URL keys are `tech`, `status`, and `q`. Select/reset operations use native history pushState; typing uses replaceState to avoid a history entry per keystroke. Next.js useSearchParams reflects URL state and Back/Forward. The component uses the existing Radix dropdown radio UI and original quiet Button styling. A Suspense fallback renders the complete project list for static initial HTML, then URL selections apply during hydration. No dependencies were added.
+
+SEO: existing `/projects` metadata and canonical are retained for filtered URLs; no query combinations were added to the sitemap. HTTP checks verified exactly one canonical pointing to `/projects` and initial HTML anchors to all ten projects on unfiltered and three filtered URLs. Existing global ScrollToTop strips hashes on initial page loads; this behavior was preserved. Filter updates retain unrelated query parameters and any hash present after hydration.
+
+Executed checks: production build, ESLint, standalone TypeScript, whitespace checks, and all 34 sitemap/metadata routes passed. Browser checks passed for technology/status AND filtering, search combined with filters, direct URLs, Back/Forward, reset restoring original order, no-match/reset, planning status, live-beta/in-development distinction, unknown values, tracking-parameter/hash preservation during updates, keyboard menu opening/Escape, and no horizontal overflow at 320px/375px. Light and dark screenshots were inspected. Final production verification used port 3126. Changes remain uncommitted and undeployed.
+
 ## Reproducible value pass — December 19, 2026
 
 The owner requested substantially more original value beyond common SEO advice. Expanded the article to about 4,600 words including code, cut generic metadata boilerplate, and added a runnable controlled experiment rather than invented AI-search results.
