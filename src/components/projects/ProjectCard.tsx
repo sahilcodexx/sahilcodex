@@ -59,7 +59,12 @@ const ProjectCard = ({
                             src={items.img.src}
                             width={1200}
                             height={630}
-                            className="h-52 w-full rounded-lg object-cover object-top"
+                            className={cn(
+                              'h-52 w-full rounded-lg',
+                              items.img.src === '/projects/arowhisper.png'
+                                ? 'bg-muted/30 object-contain'
+                                : 'object-cover object-top'
+                            )}
                           />
                         ) : (
                           <div
