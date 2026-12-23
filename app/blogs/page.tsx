@@ -6,16 +6,16 @@ import { formatDate } from '@/lib/utils';
 import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Blog — Web Development, React & Next.js Tutorials',
+  title: 'Blog — Web Development, React, Next.js & Neovim Tutorials',
   description:
-    'Technical articles, tutorials, and insights on React, Next.js, JavaScript, performance optimization, and frontend architecture by Sahil Singh.',
+    'Technical articles, debugging notes, and guides on Neovim, LazyVim, React, Next.js, and frontend architecture by Sahil Singh.',
   alternates: {
     canonical: `${siteUrl}/blogs`,
   },
   openGraph: {
-    title: 'Blog — Web Development, React & Next.js Tutorials',
+    title: 'Blog — Web Development, React, Next.js & Neovim Tutorials',
     description:
-      'Technical articles, tutorials, and insights on React, Next.js, JavaScript, performance optimization, and frontend architecture by Sahil Singh.',
+      'Technical articles, debugging notes, and guides on Neovim, LazyVim, React, Next.js, and frontend architecture by Sahil Singh.',
     url: `${siteUrl}/blogs`,
     type: 'website',
     images: [
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog — Web Development, React & Next.js Tutorials',
+    title: 'Blog — Web Development, React, Next.js & Neovim Tutorials',
     description:
-      'Technical articles, tutorials, and insights on React, Next.js, JavaScript, performance optimization, and frontend architecture by Sahil Singh.',
+      'Technical articles, debugging notes, and guides on Neovim, LazyVim, React, Next.js, and frontend architecture by Sahil Singh.',
     images: [`${siteUrl}/og-image.webp`],
     creator: '@sahilcodex',
   },

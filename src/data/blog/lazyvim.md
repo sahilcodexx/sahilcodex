@@ -160,3 +160,5 @@ Instead, adopt a phased transition:
 3. **Week 3:** Configure Mason (`:Mason`) for your language syntax, enable format-on-save, and build full backend features in the terminal.
 
 Within a month, your coding speed will improve, and keeping your hands on the keyboard will lead to a more focused and ergonomic development flow.
+
+Once you start customizing `lua/plugins/`, read the follow-up audit: [Debugging a Real LazyVim Config on Neovim 0.13](/blogs/debugging-lazyvim-config).
