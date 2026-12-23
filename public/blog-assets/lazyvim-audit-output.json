@@ -1,0 +1,44 @@
+{
+    "loaded_plugins": [
+        "LazyVim",
+        "catppuccin",
+        "friendly-snippets",
+        "kanagawa.nvim",
+        "lazy.nvim",
+        "mini.icons",
+        "nui.nvim",
+        "plenary.nvim",
+        "snacks.nvim",
+        "tokyonight.nvim"
+    ],
+    "loaded_colorscheme_plugins": [
+        "catppuccin",
+        "kanagawa.nvim",
+        "tokyonight.nvim"
+    ],
+    "unmatched_disabled_plugins": [
+        "tohtml",
+        "zipPlugin"
+    ],
+    "lazy_false_with_trigger": [
+        {
+            "lazy": false,
+            "priority": 1000,
+            "name": "snacks.nvim",
+            "event": "VeryLazy"
+        }
+    ],
+    "zip_lua_loaded": true,
+    "lspconfig_event": "BufReadPre",
+    "mini_nvim_registered": true,
+    "active_colorscheme": "kanagawa",
+    "lazy_stats": {
+        "startuptime_ms": 0,
+        "registered_plugins": 40,
+        "loaded_at_start": 10,
+        "note": "startuptime is 0 in headless mode because UIEnter never fires",
+        "real_cputime": true
+    },
+    "neovim": "0.13.0+v0.13.0",
+    "netrw_loaded": true
+}
