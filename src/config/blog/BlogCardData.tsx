@@ -1,5 +1,15 @@
 export const BlogCardData = [
   {
+    title: 'Debugging a Real LazyVim Config on Neovim 0.13',
+    slug: 'debugging-lazyvim-config',
+    description:
+      'Auditing my own LazyVim 16.0.1 and Neovim 0.13.0 setup: plugin spec overrides that silently fail, three colorschemes loaded at startup, dead disabled_plugins entries, a read-only Lua probe, and matched benchmarks.',
+    image: '/blogimage/lazyvim-under-the-hood.png',
+    tags: ['Neovim', 'LazyVim', 'Lua', 'Performance'],
+    date: '2026-12-23',
+    formattedDate: 'December 23, 2026',
+  },
+  {
     title: 'SEO vs AEO in 2026',
     slug: 'seo-vs-aeo-2026',
     description:
