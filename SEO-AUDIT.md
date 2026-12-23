@@ -13,6 +13,27 @@ Already pushed to main:
 
 The implementation and article revision history is recorded below. The owner has requested committing and pushing the latest revision. Check Git and Vercel deployment status before reporting which changes are live.
 
+## Blog metadata and Neovim cross-link — December 23, 2026
+
+Per owner approval, updated `app/blogs/page.tsx` metadata (`title`, `description`, Open Graph, and Twitter) to reflect existing Neovim and LazyVim coverage alongside React, Next.js, and frontend architecture. Added one forward link at the end of `src/data/blog/lazyvim.md` pointing to `/blogs/debugging-lazyvim-config` so the two Neovim articles link both ways; `lazyvim.md`'s existing text and opening paragraph remain untouched.
+
+Executed and passed: `pnpm build` (40/40 static pages), `pnpm lint`, `pnpm exec tsc --noEmit --incremental false`, `SEO_TEST_BASE_URL=http://localhost:3137 python3 scripts/check-seo.py` (35/35 sitemap URLs), `git diff --check`, `/blogs` metadata checks (`title`, `description`, `og:title`, `twitter:title` include Neovim/LazyVim), and bidirectional links between `/blogs/lazyvim` and `/blogs/debugging-lazyvim-config`. The owner subsequently requested committing and pushing all pending changes to `main`; deployment status must be verified separately.
+
+## Debugging a Real LazyVim Config article — December 23, 2026
+
+Added a new technical article at `/blogs/debugging-lazyvim-config` (`src/data/blog/debugging-lazyvim-config.md`) and matching `src/config/blog/BlogCardData.tsx` entry without editing any existing Markdown source (including `src/data/blog/lazyvim.md`). Followed the owner's request for a stronger cover image and the default blog UI: omitted `compactTitle` so the H1 uses the default `text-3xl md:max-w-md` classes, removed the inline cover caption from the opening, and placed full image/artwork attribution in References.
+
+Assets added:
+- `public/blogimage/lazyvim-under-the-hood.png` (1200×630 PNG, 153 KB): dark grid cover composited at 2× from the official [Neovim mark](https://commons.wikimedia.org/wiki/File:Neovim-mark.svg) (Jason Long, CC BY 3.0) and [LazyVim icon](https://www.lazyvim.org/img/icon-dark.svg). Replaced the earlier `snacks.nvim` preview cover per owner feedback.
+- `public/blogimage/lazyvim-dashboard-readme.png` (896×620 PNG, 23 KB): unchanged inline screenshot from `https://user-images.githubusercontent.com/292349/211285846-0b7bb3bf-0462-4029-b64c-4ee1d037fc1c.png` (`LazyVim/LazyVim` README), explicitly labeled as an upstream capture.
+- `public/blogimage/kanagawa-nvim-preview.png` (4800×3360 PNG, 2.1 MB): unchanged inline preview from `https://user-images.githubusercontent.com/36300441/222913073-22b95f11-8c08-4b2b-867c-19072c921de1.png` (`rebelot/kanagawa.nvim` README), explicitly labeled as an upstream preview.
+- `public/blog-assets/lazyvim-audit.lua` (80 lines): read-only Neovim audit script inspecting resolved `lazy.core.config.plugins`, eager colorschemes, `lazy = false` merged triggers, and `$VIMRUNTIME/plugin` mismatches.
+- `public/blog-assets/lazyvim-audit-output.json` (44 lines): exact JSON output captured read-only from the owner's `~/.config/nvim` (Neovim `0.13.0+v0.13.0`, LazyVim `16.0.1`). The article's inline JSON excerpt matches every shown key identically, omitting only `loaded_plugins` for readability.
+
+All technical claims, plugin-spec comparisons, and matched 20-trial interleaved headless `--startuptime` results (`checker = { enabled = true, notify = false }` across all three variants) were reproduced read-only without modifying `~/.config/nvim`. Interactive TUI startup, LSP attach latency, and cold-cache distributions are explicitly noted as unmeasured.
+
+Executed and passed: `pnpm build` (40/40 static pages), `pnpm lint`, `pnpm exec tsc --noEmit --incremental false`, `SEO_TEST_BASE_URL=http://localhost:3134 python3 scripts/check-seo.py` (35/35 sitemap URLs, canonicals, metadata, JSON-LD, robots, 404s, redirects), byte comparison of all 5 served assets, Next.js `/_next/image` HTTP 200 for all 3 images, inbound links from `/` and `/blogs`, single H1 with default `text-3xl md:max-w-md` classes, 4 styled tables, exact inline JSON subset match, `BlogPosting` metadata (`datePublished: 2026-12-23`, `/#person` author/publisher), `lua` `loadfile` syntax check, and visual inspection of headless Brave screenshots for `/blogs/debugging-lazyvim-config` (desktop 1280×1000, mobile 375×812) and `/blogs` (1280×900). The owner subsequently requested committing and pushing these changes to `main`; deployment status must be verified separately.
+
 ## Final verification and commit preparation — December 20, 2026
 
 Owner requested all pending changes be committed in four to five commits and pushed to main. This supersedes the earlier local-only status notes for filtering and Arowhisper. The final changes are prepared as four commits: project filtering, Arowhisper case study/image/data, card-image fit, and this maintenance record. Deployment remains a separate unverified step.
